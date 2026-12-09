@@ -30,7 +30,7 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                git branch: 'master',
+                git branch: 'task7-eks',
                     url: 'https://github.com/Honeyy28/DevOps-Project-Zomato.git'
             }
         }
