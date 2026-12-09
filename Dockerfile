@@ -1,4 +1,4 @@
-FROM node:22-slim
+FROM node:22-slim AS build
 
 WORKDIR /app
 
@@ -10,9 +10,8 @@ COPY . .
 
 RUN npm run build
 
-ENV HOST=0.0.0.0
-ENV PORT=3000
+FROM nginxinc/nginx-unprivileged:stable-alpine
 
-EXPOSE 3000
+COPY --from=build /app/build /usr/share/nginx/html
 
-CMD ["npm", "start"]
+EXPOSE 8080

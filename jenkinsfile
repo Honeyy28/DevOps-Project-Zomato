@@ -61,6 +61,8 @@ pipeline {
             steps {
                 dependencyCheck(
                     odcInstallation: 'DP-Check',
+                    nvdCredentialsId: 'nvd-api-key',
+                    stopBuild: true,
                     additionalArguments: '--scan . --format XML --format HTML --out . --failOnCVSS 9'
                 )
             }
