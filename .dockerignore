@@ -1,0 +1,9 @@
+node_modules
+.git
+build
+coverage
+*.log
+.env
+.env.*
+dependency-check-report*
+trivy*
