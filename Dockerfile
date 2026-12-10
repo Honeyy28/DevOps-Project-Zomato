@@ -10,14 +10,17 @@ COPY . .
 
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM alpine:3.24
 
-USER root
+RUN apk upgrade --no-cache && \
+    apk add --no-cache 'nginx>=1.30.8-r2'
 
-RUN apk upgrade --no-cache
+COPY nginx.conf /etc/nginx/nginx.conf
 
 COPY --from=build /app/build /usr/share/nginx/html
 
-USER 101
+USER nginx
 
 EXPOSE 8080
+
+CMD ["nginx", "-g", "daemon off;"]
